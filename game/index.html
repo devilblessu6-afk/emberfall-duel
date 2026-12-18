@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emberfall Duel — a pocket card duel</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="table" aria-label="Emberfall Duel card table">
+  <div id="embers" aria-hidden="true"></div>
+
+  <header id="topbar">
+    <div id="brand"><span id="brand-sigil">▲</span> EMBERFALL <span>DUEL</span></div>
+    <div id="scoreboard">
+      <span id="round-label">Round 1</span>
+      <span id="score-label">Score 0</span>
+      <span id="combo-label">Combo ×1</span>
+    </div>
+    <button id="mute-btn" type="button" title="Mute (M)">♪ Sound</button>
+  </header>
+
+  <section id="opponent-zone" aria-label="Opponent">
+    <div class="fighter" id="opponent-card">
+      <div class="portrait" id="opponent-portrait">♞</div>
+      <div class="fighter-info">
+        <div class="fighter-name">The Ash Warden</div>
+        <div class="hp-row"><span class="hp-heart">♥</span><span id="opponent-hp">30 / 30</span>
+          <span class="shield-badge" id="opponent-shield">⛨ 0</span></div>
+        <div class="hp-bar"><div id="opponent-hp-fill"></div></div>
+        <div id="intent">Intent: ⚔ strikes for 7</div>
+      </div>
+    </div>
+    <div id="opponent-hand" aria-label="Opponent hand"></div>
+    <div class="pile" id="opponent-pile">Deck<br><b id="opponent-deck">19</b></div>
+  </section>
+
+  <section id="arena" aria-label="Arena">
+    <div id="played-row"></div>
+    <div id="banner">Your move — chain one suit to raise your combo</div>
+    <div id="log" aria-live="polite"></div>
+  </section>
+
+  <section id="player-zone" aria-label="Player">
+    <div class="fighter" id="player-card">
+      <div class="portrait" id="player-portrait">✦</div>
+      <div class="fighter-info">
+        <div class="fighter-name">You, the Ember Adept</div>
+        <div class="hp-row"><span class="hp-heart">♥</span><span id="player-hp">30 / 30</span>
+          <span class="shield-badge" id="player-shield">⛨ 0</span></div>
+        <div class="hp-bar"><div id="player-hp-fill"></div></div>
+        <div id="energy-row">Energy <span id="energy-pips"></span> <b id="energy-label">3 / 3</b></div>
+      </div>
+    </div>
+    <div id="player-hand" aria-label="Your hand"></div>
+    <div id="controls">
+      <div class="pile" id="player-pile">Deck<br><b id="player-deck">19</b></div>
+      <button id="end-turn" type="button">End Turn ⏎</button>
+      <div id="keys-hint">Keys 1–7 play · Space ends turn</div>
+    </div>
+  </section>
+
+  <div id="overlay">
+    <div id="overlay-card">
+      <div id="overlay-sigil">▲ ● ◆ ★</div>
+      <h1 id="overlay-title">EMBERFALL DUEL</h1>
+      <p id="overlay-text">Outplay the Ash Warden in a pocket card duel.
+        Spend energy, chain one suit to grow your combo, read the Warden's
+        intent — and guard before the big strike lands.</p>
+      <div id="suit-legend">
+        <span class="legend ember">▲ Ember — damage</span>
+        <span class="legend tide">● Tide — draw &amp; heal</span>
+        <span class="legend thorn">◆ Thorn — shield</span>
+        <span class="legend star">★ Star — wild combo</span>
+      </div>
+      <button id="overlay-btn" type="button">▶ &nbsp;Deal the cards</button>
+      <p id="overlay-sub">Mouse or keys 1–7 · Space ends your turn · M mutes</p>
+    </div>
+  </div>
+</main>
+<script type="module" src="ui.js"></script>
+</body>
+</html>
